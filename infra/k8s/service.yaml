@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: angry-swanson-9a809574d3-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: angry-swanson-9a809574d3
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

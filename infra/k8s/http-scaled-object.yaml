@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: angry-swanson-9a809574d3-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-3863c6-coll-63b6fef6f12c4751a93eda2161fece58/ # e.g. /infallible-naveen-... angry-swanson-9a809574d3/
+  scaleTargetRef:
+    name: angry-swanson-9a809574d3-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: angry-swanson-9a809574d3-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
